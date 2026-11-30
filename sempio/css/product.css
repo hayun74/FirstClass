@@ -221,6 +221,40 @@ body {
     height: 100%;
     object-fit: contain;            /* 이미지를 잘림 없이 칸 안에 맞춤 (꽉 채우려면 cover) */
 }
+/* 제품 이미지 크기 보정 (실제 이미지의 제품 크기를 재서 계산한 값)
+   --img-scale: 확대·축소 배율 (1 = 원래 크기), --img-origin: 확대 기준점(제품 중심)
+   전체제품·브랜드별 제품 어디에 들어가도 같은 이미지는 같은 크기로 보정됨 */
+.product-item__visual img {
+    transform: scale(var(--img-scale, 1));
+    transform-origin: var(--img-origin, 50% 50%);
+}
+
+/* 차오차이: 극락마라탕을 다른 소스 크기에 맞춤 */
+img[src="img/chaochai01.png"] { --img-scale: 1.18; --img-origin: 50% 49%; }
+
+/* 연두: 4개를 같은 크기로 키움 */
+img[src="img/yondu01.png"] { --img-scale: 1.16; --img-origin: 50% 60%; }
+img[src="img/yondu02.png"] { --img-scale: 1.2; --img-origin: 51% 61%; }
+img[src="img/yondu03.png"] { --img-scale: 1.2; --img-origin: 51% 61%; }
+img[src="img/yondu04.png"] { --img-scale: 1.22; --img-origin: 50% 61%; }
+
+/* 폰타나: 4개를 같은 크기로 살짝 키움 */
+img[src="img/pontana01.png"] { --img-scale: 1.13; --img-origin: 51% 58%; }
+img[src="img/pontana02.png"] { --img-scale: 1.11; --img-origin: 50% 58%; }
+img[src="img/pontana03.png"] { --img-scale: 1.13; --img-origin: 51% 58%; }
+img[src="img/pontana04.png"] { --img-scale: 1.13; --img-origin: 51% 58%; }
+
+/* 티아시아: 치킨 마크니는 줄이고 나머지는 키워서 4개를 같은 크기로 맞춤 */
+img[src="img/Tasia01.png"] { --img-scale: 0.81; --img-origin: 50% 49%; }
+img[src="img/Tasia02.png"] { --img-scale: 1.18; --img-origin: 50% 55%; }
+img[src="img/Tasia03.png"] { --img-scale: 1.16; --img-origin: 50% 56%; }
+img[src="img/Tasia04.png"] { --img-scale: 1.18; --img-origin: 50% 55%; }
+
+/* 질러: 볼케이노 육포(02)를 기준으로 나머지를 같은 크기로 맞춤 */
+img[src="img/jerky01.png"] { --img-scale: 0.83; --img-origin: 50% 50%; }
+img[src="img/jerky03.png"] { --img-scale: 1.15; --img-origin: 50% 50%; }
+img[src="img/jerky04.png"] { --img-scale: 0.83; --img-origin: 50% 50%; }
+
 /* 종류별 제품: 선택한 종류의 묶음만 보임 */
 .type-product-group[hidden] { display: none; }
 /* 브랜드별 제품: 선택한 브랜드의 소개 + 제품만 보임 */
