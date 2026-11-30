@@ -202,3 +202,18 @@
 @media (max-width: 480px) {
     .news-page-grid { grid-template-columns: 1fr; }
 }
+
+
+/* 공지사항 레퍼런스처럼 페이지 제목을 중앙에 배치 */
+.notice-page-hero {
+    padding: 44px 24px 52px;
+    background: var(--surface-default);
+    text-align: center;
+}
+.notice-page-hero h1 { color: var(--text-primary); font-size: 42px; }
+.notice-page-hero .product-hero__desc,
+.notice-page-hero .breadcrumb { display: none; }
+@media (max-width: 768px) {
+    .notice-page-hero { padding: 34px 20px 36px; }
+    .notice-page-hero h1 { font-size: 32px; }
+}
