@@ -794,3 +794,65 @@ img[src="img/jerky04.png"] { --img-scale: 0.83; --img-origin: 50% 50%; }
  .subpage-placeholder { min-height:190px; }
  .subpage-card-copy h3 { font-size:20px; }
 }
+
+
+/* 브랜드 소개 이미지: 오른쪽으로 갈수록 배경색에 자연스럽게 섞이도록 처리 */
+.brand-feature {
+    position: relative;
+    overflow: hidden;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+    gap: 0;
+    padding: 0;
+}
+.brand-feature__visual {
+    position: relative;
+    min-height: 340px;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+}
+.brand-feature__visual picture {
+    position: absolute;
+    inset: 0;
+    display: block;
+}
+.brand-feature__visual img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.brand-feature__visual::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+    background: linear-gradient(to right, rgba(255,255,255,0) 48%, var(--background-default) 100%);
+}
+.brand-feature__copy {
+    position: relative;
+    z-index: 1;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 44px 42px 44px 18px;
+    background: var(--background-default);
+}
+@media (max-width: 768px) {
+    .brand-feature {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    .brand-feature__visual {
+        min-height: 240px;
+        height: 240px;
+    }
+    .brand-feature__visual::after {
+        background: linear-gradient(to right, rgba(255,255,255,0) 58%, var(--background-default) 100%);
+    }
+    .brand-feature__copy {
+        padding: 20px 22px 26px;
+    }
+}
