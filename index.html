@@ -9,13 +9,29 @@
     body { margin: 0; background: #fff; color: #222; font-family: Arial, sans-serif; }
     main { width: 100%; }
     .portfolio-image { display: block; width: 100%; max-width: 1920px; height: auto; margin: 0 auto; }
+    .frame3-wrap { position: relative; width: 100%; max-width: 1920px; margin: 0 auto; }
+    .frame3-link {
+      position: absolute;
+      top: 61.5%;
+      width: 9%;
+      height: 4%;
+      display: block;
+      z-index: 2;
+    }
+    .frame3-link--sempio { left: 10.8%; }
+    .frame3-link--minix { left: 55.8%; }
+    .frame3-link:focus-visible { outline: 2px solid #ff6b35; outline-offset: 3px; }
   </style>
 </head>
 <body>
   <main>
     <img class="portfolio-image" src="https://raw.githubusercontent.com/hayun74/FirstClass/main/Portfolio/img/Frame1.png" alt="" fetchpriority="high">
     <img class="portfolio-image" src="https://raw.githubusercontent.com/hayun74/FirstClass/main/Portfolio/img/Frame2.png" alt="" loading="lazy">
-    <img class="portfolio-image" src="https://raw.githubusercontent.com/hayun74/FirstClass/main/Portfolio/img/Frame3.png" alt="" loading="lazy">
+    <div class="frame3-wrap">
+      <img class="portfolio-image" src="https://raw.githubusercontent.com/hayun74/FirstClass/main/Portfolio/img/Frame3.png" alt="샘표 웹사이트 리뉴얼과 미닉스 상세페이지 리뉴얼 포트폴리오" loading="lazy">
+      <a class="frame3-link frame3-link--sempio" href="sempio/index.html" aria-label="샘표 웹사이트 리뉴얼 사이트 바로가기"></a>
+      <a class="frame3-link frame3-link--minix" href="minix/index.html" aria-label="미닉스 상세페이지 리뉴얼 사이트 바로가기"></a>
+    </div>
   </main>
 </body>
 </html>
