@@ -20,40 +20,34 @@
   </style>
 </head>
 <body>
-  <main>
-    <img src="img/placeholder" alt="">
-  </main>
+  <main id="main"></main>
   <script>
     const imageFolder = "img";
-    const imageExtensions = /\.(avif|gif|jpe?g|png|webp|svg)$/i;
-    const main = document.querySelector("main");
+    const prefix = "export";          // 파일 이름 앞부분 (export1, export2 ...)
+    const total = 18;                 // 이미지 개수
+    const extensions = ["gif", "png", "jpg", "jpeg", "webp"];
+    const version = "2";              // 이미지를 다시 올렸는데 옛 이미지가 보이면 숫자를 올리세요
+    const main = document.getElementById("main");
 
-    async function loadImages() {
-      const response = await fetch(
-        `https://api.github.com/repos/hayun74/FirstClass/contents/minix/${imageFolder}?ref=main`
-      );
-      if (!response.ok) return;
+    for (let i = 1; i <= total; i++) {
+      const image = document.createElement("img");
+      let tryIndex = 0;
 
-      const files = await response.json();
-      const images = files
-        .filter(file => file.type === "file" && imageExtensions.test(file.name))
-        .sort((a, b) => a.name.localeCompare(b.name, undefined, {
-          numeric: true,
-          sensitivity: "base"
-        }));
+      image.alt = "";
+      image.decoding = "async";
 
-      main.innerHTML = "";
-      images.forEach((file, index) => {
-        const image = document.createElement("img");
-        image.src = file.download_url;
-        image.alt = "";
-        image.loading = index < 2 ? "eager" : "lazy";
-        image.decoding = "async";
-        main.appendChild(image);
-      });
+      image.onerror = () => {
+        tryIndex++;
+        if (tryIndex < extensions.length) {
+          image.src = `${imageFolder}/${prefix}${i}.${extensions[tryIndex]}?v=${version}`;
+        } else {
+          image.remove(); // 어떤 확장자로도 못 찾으면 제거
+        }
+      };
+
+      image.src = `${imageFolder}/${prefix}${i}.${extensions[0]}?v=${version}`;
+      main.appendChild(image);
     }
-
-    loadImages().catch(() => {});
   </script>
 </body>
 </html>
