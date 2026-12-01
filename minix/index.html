@@ -17,56 +17,25 @@
   </style>
 </head>
 <body>
-  <main id="main"></main>
-  <script>
-    const version = "5";   // 이미지를 교체했는데 옛 이미지가 보이면 숫자를 올리세요
-    const rawBase = "https://raw.githubusercontent.com/hayun74/FirstClass/main/minix/img/";
-
-    // [번호, 확장자] 순서대로
-    const list = [
-      [1, "png"], [2, "gif"], [3, "gif"], [4, "png"], [5, "png"], [6, "png"],
-      [7, "gif"], [8, "png"], [9, "gif"], [10, "gif"], [11, "gif"], [12, "png"],
-      [13, "gif"], [14, "png"], [15, "png"], [16, "gif"], [17, "png"], [18, "png"]
-    ];
-
-    function buildCandidates(num, ext) {
-      const padded = String(num).padStart(2, "0");
-      const names = [];
-      [padded, String(num)].forEach(n => {
-        [ext, ext.toUpperCase(), ext === "png" ? "gif" : "png"].forEach(e => {
-          names.push(`export${n}.${e}`);
-        });
-      });
-      const unique = [...new Set(names)];
-      // 상대 경로 먼저, 안 되면 GitHub 원본 주소
-      return [
-        ...unique.map(n => `img/${n}?v=${version}`),
-        ...unique.map(n => `${rawBase}${n}?v=${version}`)
-      ];
-    }
-
-    const main = document.getElementById("main");
-
-    list.forEach(([num, ext]) => {
-      const image = document.createElement("img");
-      const candidates = buildCandidates(num, ext);
-      let i = 0;
-
-      image.alt = "";
-      image.decoding = "async";
-      image.onerror = () => {
-        i++;
-        if (i < candidates.length) {
-          image.src = candidates[i];
-        } else {
-          console.warn("이미지를 찾지 못함: export" + String(num).padStart(2, "0"));
-          image.alt = "export" + num + " 이미지를 불러오지 못했습니다";
-        }
-      };
-
-      image.src = candidates[0];
-      main.appendChild(image);
-    });
-  </script>
+  <main>
+    <img src="img/export01.png?v=7" alt="">
+    <img src="img/export02.gif?v=7" alt="">
+    <img src="img/export03.gif?v=7" alt="">
+    <img src="img/export04.png?v=7" alt="">
+    <img src="img/export05.png?v=7" alt="">
+    <img src="img/export06.png?v=7" alt="">
+    <img src="img/export07.gif?v=7" alt="">
+    <img src="img/export08.png?v=7" alt="">
+    <img src="img/export09.gif?v=7" alt="">
+    <img src="img/export10.gif?v=7" alt="">
+    <img src="img/export11.gif?v=7" alt="">
+    <img src="img/export12.png?v=7" alt="">
+    <img src="img/export13.gif?v=7" alt="">
+    <img src="img/export14.png?v=7" alt="">
+    <img src="img/export15.png?v=7" alt="">
+    <img src="img/export16.gif?v=7" alt="">
+    <img src="img/export17.png?v=7" alt="">
+    <img src="img/export18.png?v=7" alt="">
+  </main>
 </body>
 </html>
