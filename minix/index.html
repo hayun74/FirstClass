@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>상세페이지 리뉴얼 이미지</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f3f3f3;
+      color: #222;
+      font-family: Arial, "Noto Sans KR", sans-serif;
+    }
+    header {
+      padding: 28px 20px;
+      text-align: center;
+      background: #fff;
+    }
+    h1 { margin: 0 0 8px; font-size: 22px; }
+    #status { margin: 0; color: #777; font-size: 14px; }
+    main {
+      width: min(100%, 1000px);
+      margin: 30px auto;
+      padding: 0 16px;
+    }
+    #gallery {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+    #gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .error {
+      padding: 30px 16px;
+      text-align: center;
+      color: #b42318;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>상세페이지 리뉴얼</h1>
+    <p id="status">이미지를 불러오는 중입니다...</p>
+  </header>
+
+  <main>
+    <section id="gallery" aria-label="상세페이지 이미지 모음"></section>
+  </main>
+
+  <script>
+    const owner = "hayun74";
+    const repo = "FirstClass";
+    const branch = "main";
+    const imageFolder = "minix/img";
+    const gallery = document.getElementById("gallery");
+    const status = document.getElementById("status");
+
+    // 이미지 파일 확장자만 골라냅니다.
+    const imageExtensions = /\.(avif|gif|jpe?g|png|webp|svg)$/i;
+
+    // 파일명이 숫자를 포함해도 자연스러운 순서로 정렬합니다.
+    function naturalSort(a, b) {
+      return a.name.localeCompare(b.name, undefined, {
+        numeric: true,
+        sensitivity: "base"
+      });
+    }
+
+    async function loadImages() {
+      try {
+        const apiUrl =
+          `https://api.github.com/repos/${owner}/${repo}/contents/${imageFolder}?ref=${branch}`;
+
+        const response = await fetch(apiUrl);
+
+        if (!response.ok) {
+          throw new Error("이미지 폴더를 불러오지 못했습니다. GitHub 저장소와 폴더 경로를 확인해 주세요.");
+        }
+
+        const files = await response.json();
+        const images = files
+          .filter(file => file.type === "file" && imageExtensions.test(file.name))
+          .sort(naturalSort);
+
+        if (images.length === 0) {
+          status.textContent = "표시할 이미지가 없습니다.";
+          return;
+        }
+
+        status.textContent = `총 ${images.length}개의 이미지`;
+
+        images.forEach((file, index) => {
+          const img = document.createElement("img");
+          img.src = file.download_url;
+          img.alt = `상세페이지 이미지 ${index + 1}`;
+          img.loading = index < 2 ? "eager" : "lazy";
+          img.decoding = "async";
+          gallery.appendChild(img);
+        });
+      } catch (error) {
+        status.textContent = "이미지를 불러오지 못했습니다.";
+        const message = document.createElement("p");
+        message.className = "error";
+        message.textContent = error.message;
+        gallery.appendChild(message);
+      }
+    }
+
+    loadImages();
+  </script>
+</body>
+</html>
