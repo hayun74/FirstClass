@@ -167,6 +167,7 @@
                 <div class="our-flavor__inner">
                     <div class="our-flavor__heading">
                         <h2 id="our-flavor-title"><span>우리맛</span>으로 즐겁게</h2>
+                        <a href="#" class="our-flavor__more" data-no-navigation>더 알아보기</a>
                         
                     </div>
                     <div class="our-flavor__cards">
@@ -248,6 +249,7 @@
                 <div class="news-section__inner">
                     <div class="news-section__heading">
                         <h2 id="news-title">소식</h2>
+                        <a href="#" class="news-section__more" data-no-navigation>더 알아보기</a>
                         
                     </div>
                     <div class="news-list">
@@ -279,6 +281,7 @@
                 <div class="sns-section__inner">
                     <div class="sns-section__heading">
                         <h2 id="sns-title">SNS</h2>
+                        <a href="#" class="sns-section__more" data-no-navigation>더 알아보기</a>
                         
                     </div>
                     <div class="sns-list">
@@ -578,5 +581,12 @@
             })();
         </script>
     </div>
-</body>
+
+        <script>
+            // 메인 페이지의 일부 '더 알아보기' 버튼은 화면에만 유지하고 페이지 이동은 막음
+            document.querySelectorAll("[data-no-navigation]").forEach((link) => {
+                link.addEventListener("click", (event) => event.preventDefault());
+            });
+        </script>
+    </body>
 </html>
